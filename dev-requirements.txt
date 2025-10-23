@@ -1,0 +1,21 @@
+# Development Tools - Install LOCALLY, not in Docker
+# 
+# These conflict with Airflow constraints, so install them separately:
+#   pip install -r dev-requirements.txt
+#
+# Usage:
+#   pylint dags/ tests/
+#   black dags/ tests/
+#   flake8 dags/ tests/
+#   mypy dags/
+
+# Code quality
+pylint>=3.0.0
+black>=24.0.0
+flake8>=7.0.0
+mypy>=1.0.0
+
+# Additional dev tools
+ipython>=8.0.0
+ipdb>=0.13.0
+

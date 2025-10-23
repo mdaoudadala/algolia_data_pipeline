@@ -1,0 +1,101 @@
+[MASTER]
+# Use multiple processes to speed up Pylint
+jobs=1
+
+# Pickle collected data for later comparisons
+persistent=yes
+
+# List of plugins (as comma separated values of python module names)
+load-plugins=
+
+# Ignore patterns (files/directories to skip)
+ignore=CVS,.git,__pycache__,.pytest_cache,venv,logs
+
+[MESSAGES CONTROL]
+# Disable specific warnings that are not relevant for this project
+disable=
+    # Import errors - expected when running outside Docker
+    import-error,
+    # Too few public methods - acceptable for config/data classes
+    too-few-public-methods,
+    # Logging format - f-strings are acceptable and more readable
+    logging-fstring-interpolation,
+    # Broad exception - sometimes necessary in data pipelines
+    broad-exception-caught,
+    # Import outside toplevel - intentional in Airflow DAGs
+    import-outside-toplevel,
+    # Missing docstrings - we have docstrings where it matters
+    missing-function-docstring,
+    missing-module-docstring,
+    # Line length - handled by black/flake8
+    line-too-long,
+    # Invalid name - sometimes needed for compatibility
+    invalid-name,
+    # Protected access - needed for boto3 S3 anonymous access
+    protected-access,
+    # Duplicate code - acceptable in test files
+    duplicate-code
+
+[REPORTS]
+# Set the output format
+output-format=colorized
+
+# Evaluation expression
+evaluation=10.0 - ((float(5 * error + warning + refactor + convention) / statement) * 10)
+
+[BASIC]
+# Good variable names
+good-names=i,j,k,ex,_,id,db,df,s3
+
+# Regular expression matching correct variable names
+variable-rgx=[a-z_][a-z0-9_]{1,30}$
+
+# Regular expression matching correct constant names
+const-rgx=(([A-Z_][A-Z0-9_]*)|(__.*__))$
+
+[FORMAT]
+# Maximum number of characters on a single line
+max-line-length=100
+
+# Maximum number of lines in a module
+max-module-lines=1000
+
+[DESIGN]
+# Maximum number of arguments for function / method
+max-args=10
+
+# Maximum number of attributes for a class
+max-attributes=15
+
+# Maximum number of boolean expressions in an if statement
+max-bool-expr=5
+
+# Maximum number of branch for function / method body
+max-branches=15
+
+# Maximum number of locals for function / method body
+max-locals=20
+
+# Maximum number of parents for a class
+max-parents=7
+
+# Maximum number of public methods for a class
+max-public-methods=20
+
+# Maximum number of return / yield for function / method body
+max-returns=6
+
+# Maximum number of statements in function / method body
+max-statements=50
+
+# Minimum number of public methods for a class (data classes need fewer)
+min-public-methods=0
+
+[IMPORTS]
+# Deprecated modules which should not be used
+deprecated-modules=optparse,imp
+
+[EXCEPTIONS]
+# Exceptions that will emit a warning when being caught
+overgeneral-exceptions=builtins.BaseException,builtins.Exception
+

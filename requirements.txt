@@ -1,0 +1,29 @@
+# Apache Airflow is already included in base image
+# Additional dependencies for the pipeline
+#
+# Note: Using Airflow constraints for compatibility
+# Constraints URL: https://raw.githubusercontent.com/apache/airflow/constraints-2.11.0/constraints-3.11.txt
+
+# Airflow Providers (version managed by constraints)
+apache-airflow-providers-amazon
+
+# Database (versions managed by Airflow constraints for compatibility)
+psycopg2-binary
+SQLAlchemy
+
+# Data processing (keeping pins for stability)
+pandas>=2.1.0
+numpy>=1.26.0
+
+# Testing (for unit tests)
+pytest>=7.4.0
+pytest-cov>=4.1.0
+pytest-mock>=3.12.0
+moto>=4.2.0
+
+# Utilities
+python-dotenv>=1.0.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+

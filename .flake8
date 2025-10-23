@@ -1,0 +1,35 @@
+[flake8]
+# Maximum line length (black uses 88 by default, but we can set to 100 for flexibility)
+max-line-length = 100
+
+# Ignore specific error codes
+ignore = 
+    # E501: Line too long (handled by black, and 100 chars is reasonable)
+    E501,
+    # E402: Module level import not at top of file (needed for Airflow path manipulation)
+    E402,
+    # W503: Line break before binary operator (conflicts with black)
+    W503,
+    # W293: Blank line contains whitespace (sometimes black does this)
+    W293,
+    # W291: Trailing whitespace (handled by black)
+    W291
+
+# Exclude directories
+exclude =
+    .git,
+    __pycache__,
+    .pytest_cache,
+    venv,
+    logs,
+    htmlcov,
+    .eggs,
+    *.egg
+
+# Per-file ignores
+per-file-ignores =
+    # Tests can have unused imports and comparisons to True/False
+    tests/*.py:F401,E712
+    # Config can have long lines for readability
+    config/*.py:E501
+
